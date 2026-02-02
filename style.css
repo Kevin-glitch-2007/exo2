@@ -1,0 +1,273 @@
+/* =========================
+   RESET
+========================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* =========================
+   BODY
+========================= */
+.back-noire {
+    background-color: black;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* =========================
+   PAGE STRUCTURE
+========================= */
+.page {
+    height: 100vh;
+    position: relative;
+}
+
+/* =========================
+   BACKGROUND HAUT
+========================= */
+.bg-top {
+    height: 40vh;
+    background-image: url("../projet2/back.jfif");
+    background-size: cover;
+    background-position: center;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.bg-top h2 {
+    color: white;
+    letter-spacing: 8px;
+    font-size: 2rem;
+}
+
+/* =========================
+   BACKGROUND BAS
+========================= */
+.bg-bottom {
+    height: 60vh;
+    background-color: black;
+}
+
+/* =========================
+   BASE DES CARTES
+========================= */
+.todo-card {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 100%;
+    max-width: 420px;
+
+    background: rgb(17, 17, 17);
+    
+    box-shadow: 0 12px 30px rgba(0,0,0,0.4);
+
+    padding: 16px 20px;
+}
+
+/* =========================
+   POSITION DES CARTES
+========================= */
+.todo-input {
+    top: 25%; /* carte du dessus */
+}
+
+.todo-list {
+    top: calc(25% + 70px + 10px); 
+    /* hauteur carte + espacement */
+}
+
+/* =========================
+   CARTE INPUT
+========================= */
+.todo-input span {
+    color: #9ca3af;
+    font-size: 14px;
+    text-align: left;
+    display: block;
+}
+
+/* =========================
+   LISTE DES OPTIONS
+========================= */
+.steps {
+    display: flex;
+    flex-direction: column;
+}
+
+.steps label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 15px 0;
+    cursor: pointer;
+    font-weight: 500;
+    color: #e5e5e5;
+
+    border-bottom: 1px solid #2f2f2f;
+}
+
+.steps label:last-child {
+    border-bottom: none;
+}
+
+/* =========================
+   RADIO ROND DÉGRADÉ
+========================= */
+.steps input[type="radio"] {
+    appearance: none;
+    -webkit-appearance: none;
+
+    width: 20px;
+    height: 20px;
+
+    border-radius: 50%;
+    border: 2px solid transparent;
+
+    background: linear-gradient(#111, #111) padding-box,
+                linear-gradient(135deg, #7e7e7e) border-box;
+
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+}
+
+.steps input[type="radio"]::before {
+    content: "✓";
+    font-size: 12px;
+    color: white;
+    transform: scale(0);
+    transition: transform 0.15s ease-in-out;
+}
+
+.steps input[type="radio"]:checked {
+    background: linear-gradient(135deg, #3b82f6, #b153dd);
+}
+
+.steps input[type="radio"]:checked::before {
+    transform: scale(1);
+}
+
+/* Texte grisé quand coché */
+.steps input[type="radio"]:checked + span {
+    color: #9ca3af;
+}
+
+/* =========================
+   FOOTER
+========================= */
+.footer {
+    padding: 14px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    border-top: 1px solid #2f2f2f;
+    font-size: 14px;
+    color: #9ca3af;
+}
+
+.filters {
+    display: flex;
+    gap: 12px;
+}
+
+.filters span,
+.clear {
+    cursor: pointer;
+}
+
+.filters span:hover,
+.clear:hover {
+    color: white;
+}
+/* =========================
+   CARTE "CREATE NEW TODO"
+========================= */
+.new-todo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+}
+
+/* Même texte que les autres */
+.new-todo span {
+    color: #9ca3af;
+    font-size: 14px;
+}
+
+/* Réutilisation du style des cases rondes */
+.new-todo input[type="radio"] {
+    appearance: none;
+    -webkit-appearance: none;
+
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+
+    background: linear-gradient(#111, #111) padding-box,
+                linear-gradient(135deg, #7e7e7e) border-box;
+
+    border: 2px solid transparent;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+}
+
+.new-todo input[type="radio"]::before {
+    content: "✓";
+    font-size: 12px;
+    color: white;
+    transform: scale(0);
+    transition: transform 0.15s ease-in-out;
+}
+
+.new-todo input[type="radio"]:checked {
+    background: linear-gradient(135deg, #3b82f6, #b153dd);
+}
+
+.new-todo input[type="radio"]:checked::before {
+    transform: scale(1);
+}
+/* =========================
+   TEXTE EN BAS DE LA CARTE
+========================= */
+.drag-text {
+    display: block;
+    text-align: center;  /* centré horizontalement */
+    font-size: 12px;
+    color: #9ca3af;
+    margin-top: 20px;    /* 20px sous le contenu existant */
+}
+
+/* =========================
+   FILTRE ALL EN BLEU
+========================= */
+.all-filter {
+    color: #3b82f6;  /* bleu vif */
+}
+/* =========================
+   TEXTE SOUS LA CARTE
+========================= */
+.drag-text {
+    display: block;
+    text-align: center;  /* centré horizontalement sous la carte */
+    font-size: 12px;
+    color: #9ca3af;
+    margin: -70px auto 0 auto;  
+}
+
+/* =========================
+   FILTRE ALL EN BLEU
+========================= */
+.all-filter {
+    color: #3b82f6;  /* bleu vif */
+}
+
+
