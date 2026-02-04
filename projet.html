@@ -3,74 +3,109 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>projet2</title>
-
+    <title>Todo App</title>
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body class="back-noire">
 
-    <div class="page">
+<div class="page">
 
-        <!-- Zone haute avec image -->
-        <div class="bg-top ">
-            <h2>T O D O ☀️</h2>
-        </div>
+    <!-- =========================
+         ZONE HAUTE
+    ========================== -->
+    <div class="bg-top">
+        <h2>T O D O ☀️</h2>
+    </div>
 
-        <!-- Zone basse noire -->
-        <div class="bg-bottom"></div>
+    <!-- =========================
+         ZONE BASSE
+    ========================== -->
+    <div class="bg-bottom">
 
-        <!-- CARTE INPUT (au-dessus) -->
-<div class="todo-card todo-input">
-    <label class="new-todo">
-        <input type="radio" name="new">
-        <span>Create a new todo...</span>
-    </label>
-</div>
+        <!-- =========================
+             WRAPPER FLEX DES CARTES
+        ========================== -->
+        <div class="cards-wrapper">
 
+            <!-- =========================
+                 CARTE INPUT TODO
+                 (radio indépendant)
+            ========================== -->
+            <div class="todo-card todo-input">
+                <div class="new-todo">
 
-        <!-- CARTE : Liste des todos -->
-        <div class="todo-card todo-list">
+                    <!-- radio isolé -->
+                    <input type="radio" name="new-todo">
 
-            <div class="steps">
-                <label>
-                    <input type="radio" name="step">
-                    <span>one</span>
-                </label>
-
-                <label>
-                    <input type="radio" name="step">
-                    <span>two</span>
-                </label>
-
-                <label>
-                    <input type="radio" name="step">
-                    <span>three</span>
-                </label>
-
-                <label>
-                    <input type="radio" name="step">
-                    <span>four</span>
-                </label>
+                    <input
+                        type="text"
+                        class="todo-text-input"
+                        placeholder="Create a new todo..."
+                    >
+                </div>
             </div>
 
-            <div class="footer">
-                <span>0 items left</span>
+            <!-- =========================
+                 CARTE LISTE TODOS
+                 (UNE SEULE CASE COCHABLE)
+            ========================== -->
+            <div class="todo-card todo-list">
 
-                <div class="filters">
-                    <span>All</span>
-                    <span>Active</span>
-                    <span>Completed</span>
+                <div class="steps">
+
+                    <!-- même name = sélection unique -->
+                    <label>
+                        <input type="radio" name="steps">
+                        <span>one</span>
+                    </label>
+
+                    <label>
+                        <input type="radio" name="steps">
+                        <span>two</span>
+                    </label>
+
+                    <label>
+                        <input type="radio" name="steps">
+                        <span>three</span>
+                    </label>
+
+                    <label>
+                        <input type="radio" name="steps">
+                        <span>four</span>
+                    </label>
+
                 </div>
 
-                <span class="clear">Clear Completed</span>
+                <!-- =========================
+                     FOOTER
+                ========================== -->
+                <div class="footer">
+                    <span>0 items left</span>
+
+                    <div class="filters">
+                        <span class="all-filter">All</span>
+                        <span>Active</span>
+                        <span>Completed</span>
+                    </div>
+
+                    <span>Clear Completed</span>
+                </div>
+
             </div>
-    
+
+            <!-- =========================
+                 TEXTE INFO
+            ========================== -->
+            <span class="drag-text">
+                Drag and drop to reorder list
+            </span>
+
         </div>
-        <!-- Nouveau texte en bas -->
-    <span class="drag-text">Drag and drop to reorder first</span>
 
     </div>
+
+</div>
 
 </body>
 </html>
